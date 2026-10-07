@@ -4,6 +4,17 @@ This curriculum turns this repository into a serious training lab for a new Pyth
 
 Zulip is a large monorepo-style application, even though it ships as one server product. The core Django app lives in `zerver/`, startup and settings live in `zproject/`, long-poll/event delivery uses Tornado code in `zerver/tornado/`, background jobs live in `zerver/worker/`, the web client lives in `web/src/`, and extensive contributor docs already live under `docs/`. The codebase is opinionated about typed Python, broad automated testing, explicit permission boundaries, and careful backwards compatibility. It also carries real complexity: old API names are preserved for compatibility, the event system spans multiple runtime surfaces, and the message-send path has a lot of side effects. That makes Zulip a very strong study repo for moving from junior implementation to senior judgment.
 
+## Pinned snapshot
+
+Line anchors in this curriculum are tied to one checkout. Facts for that checkout (re-verified 2026-10-06):
+
+- `version.py`: `ZULIP_VERSION = "12.0-dev+git"`, `LATEST_RELEASE_VERSION = "12.0"`, `API_FEATURE_LEVEL = 503`, `PROVISION_VERSION = (381, 1)`.
+- `pyproject.toml`: `requires-python = ">=3.10"`, `django[argon2]==5.2.*`.
+- `package.json`: `packageManager` is `pnpm@11.1.2`.
+- Git: a shallow clone; this workspace holds a single snapshot commit ("Back up Desktop workspace snapshot"), so `git log`/`git blame` history exercises need an upstream clone.
+
+If you pull a newer Zulip, expect line ranges to drift; re-find anchors by function name (`do_send_messages`, `validate_attachment_request`, `send_event_on_commit`, ...).
+
 ## Who this is for
 
 - Brand-new junior engineers learning Python/Django through a real product.

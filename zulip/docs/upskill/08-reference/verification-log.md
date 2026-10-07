@@ -1,5 +1,7 @@
 # Verification Log
 
+> Status 2026-10-06: The workspace now lives at `C:\Users\Owner\Desktop\claiufe\masterzulippy\zulip` and the repo has one snapshot commit ("Back up Desktop workspace snapshot"). A static re-check of all 192 distinct `path:line` anchors found every cited file present and every range in bounds except `package.json:1-197` (file is 183 lines; corrected). Spot-checked range starts/ends still land on the named symbols (`do_send_messages` at `zerver/actions/message_send.py:927-928`, `send_event_on_commit` at `zerver/tornado/django_api.py:240`, `validate_attachment_request` at `zerver/lib/attachments.py:96`, `create_channel` at `zerver/views/streams.py:675-678`, `api_fetch_api_key` at `zerver/views/auth.py:1149`). Two prose fixes: `UserMessage` insertion range now `:983-1021`, and the webhook flow's `test_message_send.py:182-217` reference is labeled as a bot-to-empty-channel test. Version pinned: `12.0-dev+git`, API feature level 503. Still nothing executed (no provision/tests).
+
 Date: 2026-05-18  
 Workspace: `c:\Users\Owner\Desktop\masterzulipPY\zulip`
 

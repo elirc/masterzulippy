@@ -1,5 +1,7 @@
 # Architecture Critique
 
+> Status 2026-10-06: Evidence anchors re-verified against the snapshot commit (Zulip `12.0-dev+git`); all still point at the cited code. Risk 3 is backed by the docstring in `fetch_initial_state_data` (`zerver/lib/events.py:196-199`) that explicitly asks authors to add matching event handling, which is the coupling described.
+
 ## Strongest design choices
 
 1. Typed request parsing is a major quality multiplier.  

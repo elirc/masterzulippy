@@ -5,7 +5,7 @@
 | Concern | Evidence | Notes |
 | --- | --- | --- |
 | Python package config | `pyproject.toml:1-120` | Uses Python `>=3.10`; Django 5.2; typed Python is first-class. |
-| Node package config | `package.json:1-197` | Uses `pnpm`; TypeScript, webpack, Puppeteer, ESLint, stylelint. |
+| Node package config | `package.json:1-183` | Uses `pnpm` (`packageManager: pnpm@11.1.2`); TypeScript, webpack, Puppeteer, ESLint, stylelint. |
 | Python env guard | `tools/run-dev:17-20`, `tools/test-backend:27-30`, `tools/lint:10-13` | Core tools require the Zulip venv. |
 | Local app runner | `tools/run-dev:37-47`, `175-217` | Runs Django, Tornado, queue workers, scheduled-message delivery, tusd. |
 | Backend tests | `tools/test-backend:190-240` | Parallel Django test runner with network blocking. |

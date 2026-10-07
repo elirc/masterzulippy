@@ -29,7 +29,7 @@
 **Validation and authorization:**
 `typed_endpoint` parses request parameters in `zerver/views/message_send.py:105-129`. Mirroring and forged-sender rules are enforced in `zerver/views/message_send.py:163-215`. Recipient validation, stream access, empty-message handling, and normalization are pushed into the action/lib layer through `check_send_message` and `SendMessageRequest`; see `zerver/actions/message_send.py:1463-1499` and `zerver/lib/message.py:123-215`.
 **Persistence and side effects:**
-`do_send_messages` uses a DB transaction in `zerver/actions/message_send.py:927-933`, bulk-creates `Message` rows in `:948`, inserts `UserMessage` rows in `:993-1021`, and defers external consequences via `send_event_on_commit` and `queue_event_on_commit` in `:1295-1328`.
+`do_send_messages` uses a DB transaction in `zerver/actions/message_send.py:927-933`, bulk-creates `Message` rows in `:948`, builds and inserts `UserMessage` rows in `:983-1021` (`bulk_insert_ums` at `:1021`), and defers external consequences via `send_event_on_commit` and `queue_event_on_commit` in `:1295-1328`.
 **Tests that cover it:**
 - `zerver/tests/test_message_send.py:117-1660`
 - `zerver/tests/test_events.py:1271-1271`
@@ -195,7 +195,7 @@ Why is "invalid_subdomain" not surfaced directly to end users here?
 **Open these files first:**
 - `zerver/webhooks/zapier/view.py:13-48`
 - `zerver/lib/webhooks/common.py:146-217`
-- `zerver/tests/test_message_send.py:182-217`
+- `zerver/tests/test_message_send.py:182-217` - not a webhook test: a bot posting to a channel with no subscribers, which triggers the bot-owner warning message that integration bots also hit.
 - `zerver/webhooks/zapier/tests.py:4-24`
 **Trace:**
 

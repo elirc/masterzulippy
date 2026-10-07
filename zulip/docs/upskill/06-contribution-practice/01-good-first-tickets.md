@@ -32,6 +32,7 @@
 - `zerver/tests/test_upload.py:786-1040`
 
 ## Ticket 3: Add a glossary entry for `Recipient`
+> Status 2026-10-06: `01-codebase-cartography/03-domain-glossary.md` already has a one-line `Recipient` row; treat this as expanding it (type constants, how DMs/group DMs/channels map to it).
 **Difficulty:** Easy
 **Estimated time:** 30 minutes
 **Skills practiced:** model reading
@@ -66,6 +67,7 @@
 - `docs/testing/testing.md:99-120`
 
 ## Ticket 8: Create a command alias section for new contributors
+> Status 2026-10-06: `08-reference/command-cheatsheet.md` already lists the core commands; extend it (e.g. per-subsystem focused test targets) rather than starting a new page.
 **Difficulty:** Easy
 **Estimated time:** 45 minutes
 **Read these anchors first:**

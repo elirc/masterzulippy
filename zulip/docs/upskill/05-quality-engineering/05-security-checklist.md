@@ -5,7 +5,7 @@
 | Risk | Where to inspect |
 | --- | --- |
 | Authorization bypass on attachments | `zerver/lib/attachments.py:96-155` |
-| Information leak in auth errors | `zerver/views/auth.py:1093-1097` |
+| Information leak in auth errors | `zerver/views/auth.py:1093-1097` (existing mitigation: `invalid_subdomain` is deliberately collapsed into `AuthenticationFailedError` so it cannot reveal an account in another org; keep it that way) |
 | Public/spectator overexposure | `zerver/views/events_register.py:77-101` |
 | Server-only permission assumptions pushed into UI | `zerver/views/streams.py:730-736`, `zerver/decorator.py:670-784` |
 | CSRF/session handling | `web/src/channel.ts:131-142`, auth views with `@csrf_exempt` |

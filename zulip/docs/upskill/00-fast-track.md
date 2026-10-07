@@ -132,4 +132,5 @@ Explain, in 5 minutes and without opening the code:
 - Inspected: `docs/development/setup-recommended.md`, `tools/run-dev`, `web/src/compose.ts`, `web/src/transmit.ts`, `zproject/urls.py`, `zerver/views/message_send.py`, `zerver/actions/message_send.py`, `zerver/views/upload.py`, `zerver/lib/upload/__init__.py`, `zerver/lib/attachments.py`.
 - Commands run: `git status --short`, `rg --files`, targeted `Get-Content`/`rg`.
 - Uncertainties: I did not run `./tools/provision` or `./tools/run-dev`, so setup commands are documented as inferred from the repo's own docs and scripts.
+- Status 2026-10-06: every anchor on this page was re-checked statically against the snapshot (`ZULIP_VERSION = "12.0-dev+git"`) and still lands on the named code; the two suggested test names (`test_message_to_stream_by_name` at line 117, `test_empty_message` at line 1108 of `zerver/tests/test_message_send.py`) exist. The setup commands match `docs/development/setup-recommended.md:273-284`. Nothing was executed.
 
